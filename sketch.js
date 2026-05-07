@@ -70,6 +70,18 @@ function movePlayer() {
   } else if (currentWall === 'right') {
     nextX += gravityStrength;
   }
+    if (keyIsDown(DOWN_ARROW)) { // S
+    currentWall = 'bottom';
+  }
+    if (keyIsDown(UP_ARROW)) { // A
+    currentWall = 'top';
+  }
+  if (keyIsDown(RIGHT_ARROW)) { // D
+    currentWall = 'right';
+  }
+  if (keyIsDown(LEFT_ARROW)) { // W
+    currentWall = 'left';
+    }
 
   let half = playerSize / 2;
   nextX = constrain(nextX, wallThickness + half + wallMargin, width - wallThickness - half - wallMargin);
